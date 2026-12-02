@@ -1,56 +1,112 @@
 
-<!-- CHECKOUT PAGE -->
-<main id="checkoutPage" class="page hidden">
-  <button class="back" onclick="openCart()">← Back to Cart</button>
-  <h1>Checkout</h1>
+<!-- HOME PAGE -->
+<main id="homePage" class="page hidden">
 
-  <div class="checkout-layout">
-    <form id="checkoutForm">
-      <h2>Contact Information</h2>
-      <label>Email</label>
-      <input type="email" id="email" required placeholder="Email address">
+  <section class="hero">
+    <div class="hero-content">
+      <p class="tag">🎄 THE ORNAMENT LAB CHRISTMAS COLLECTION</p>
+      <h1>Make Your Christmas<br><span>One of a Kind.</span></h1>
+      <p>
+        Discover custom 3D printed ornaments designed to make
+        your Christmas tree more personal.
+      </p>
+      <button class="primary" onclick="scrollToShop()">Shop Collection</button>
+      <button class="secondary" onclick="scrollToGallery()">View Gallery</button>
+    </div>
+    <div class="hero-decoration">🎄</div>
+  </section>
 
-      <h2>Shipping Address</h2>
-      <label>Full Name</label>
-      <input id="shippingName" required>
+  <section class="benefits">
+    <div>🎨 <strong>Custom Designs</strong><p>Choose your colors and names.</p></div>
+    <div>🖨️ <strong>3D Printed</strong><p>Unique ornament designs.</p></div>
+    <div>🎁 <strong>Made for Christmas</strong><p>Personalize your holiday.</p></div>
+  </section>
 
-      <label>Address</label>
-      <input id="address" required>
+  <section class="shop-section" id="shop">
+    <div class="section-heading">
+      <p class="tag">FIND YOUR FAVORITE</p>
+      <h2>Shop Our Collection</h2>
+      <p class="subtitle">Pick an ornament and customize it your way.</p>
+    </div>
+    <div id="productGrid" class="product-grid"></div>
+  </section>
 
-      <label>City</label>
-      <input id="city" required>
+  <section class="how-section">
+    <p class="tag">SIMPLE AND PERSONAL</p>
+    <h2>How It Works</h2>
+    <div class="how-grid">
+      <div class="how-card">
+        <span>01</span>
+        <h3>Choose Your Ornament</h3>
+        <p>Browse our collection and select your favorite design.</p>
+      </div>
+      <div class="how-card">
+        <span>02</span>
+        <h3>Make It Yours</h3>
+        <p>Add a name, choose a color, and pick your lettering style.</p>
+      </div>
+      <div class="how-card">
+        <span>03</span>
+        <h3>Place Your Order</h3>
+        <p>Add your custom ornament to your cart and check out.</p>
+      </div>
+    </div>
+  </section>
 
-      <label>State</label>
-      <input id="state" required>
+  <!-- PHOTO GALLERY -->
+  <section class="gallery-section" id="gallery">
+    <div class="section-heading">
+      <p class="tag">A LOOK AT OUR DESIGNS</p>
+      <h2>Our Photo Gallery</h2>
+      <p class="subtitle">Explore our ornaments and Christmas creations.</p>
+    </div>
+    <div id="photoGallery" class="photo-gallery">
+      <p class="empty-gallery">Your photo gallery is ready for pictures!</p>
+    </div>
+  </section>
 
-      <label>ZIP Code</label>
-      <input id="zip" required>
+  <!-- PHOTO UPLOAD AREA -->
+  <section class="upload-section">
+    <p class="tag">WEBSITE PHOTO MANAGER</p>
+    <h2>Manage Your Photos</h2>
+    <p class="subtitle">
+      Upload pictures of your actual ornaments and add photos to your gallery.
+    </p>
 
-      <h2>Payment</h2>
-      <label for="demoCard">Credit Card Number (Demo)</label>
-      <div class="card-bar">
-        <span class="card-icon">💳</span>
-        <input
-          type="text"
-          id="demoCard"
-          placeholder="0000 0000 0000 0000"
-          maxlength="19"
-          autocomplete="off"
-          inputmode="numeric"
-        >
+    <div class="upload-grid">
+      <div class="upload-card">
+        <h3>🎩 Top Hat Photo</h3>
+        <input type="file" accept="image/*" onchange="uploadProductPhoto(1, this)">
       </div>
 
-      <button type="submit" class="primary full">Place Order</button>
+      <div class="upload-card">
+        <h3>⚔️ Sword Photo</h3>
+        <input type="file" accept="image/*" onchange="uploadProductPhoto(2, this)">
+      </div>
 
-      <p class="checkout-fineprint">
-        🔒 This is a mock checkout. No real payment will be processed.
-      </p>
-    </form>
+      <div class="upload-card">
+        <h3>🛹 Skateboard Photo</h3>
+        <input type="file" accept="image/*" onchange="uploadProductPhoto(3, this)">
+      </div>
 
-    <div class="checkout-summary">
-      <h2>Order Summary</h2>
-      <div id="checkoutItems"></div>
-      <h2 id="checkoutTotal"></h2>
+      <div class="upload-card">
+        <h3>🎸 Guitar Photo</h3>
+        <input type="file" accept="image/*" onchange="uploadProductPhoto(4, this)">
+      </div>
     </div>
-  </div>
+
+    <div class="gallery-upload">
+      <h3>📸 Upload Gallery Photos</h3>
+      <p>Select multiple pictures to add to your homepage gallery.</p>
+      <input type="file" accept="image/*" multiple onchange="uploadGalleryPhotos(this)">
+    </div>
+  </section>
+
+  <section class="review-preview">
+    <p class="tag">CUSTOMER FEEDBACK</p>
+    <h2>What Customers Are Saying</h2>
+    <p>See what people think of Ornament Lab.</p>
+    <button class="primary" onclick="openReviews()">Read & Write Reviews</button>
+  </section>
+
 </main>
