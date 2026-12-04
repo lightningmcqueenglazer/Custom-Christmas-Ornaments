@@ -1,15 +1,31 @@
 
-<!-- HOME PAGE -->
-<main id="homePage" class="page hidden">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ornament Lab | Custom Christmas Ornaments</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <a class="logo" href="#" onclick="goHome()">🎄 ORNAMENT LAB</a>
+  <nav>
+    <button onclick="goHome()">Shop</button>
+    <button onclick="openReviews()">Reviews</button>
+    <button onclick="openCart()">Cart (<span id="cartCount">0</span>)</button>
+  </nav>
+</header>
+
+<!-- HOME -->
+<main id="homePage" class="page">
 
   <section class="hero">
     <div class="hero-content">
-      <p class="tag">🎄 THE ORNAMENT LAB CHRISTMAS COLLECTION</p>
-      <h1>Make Your Christmas<br><span>One of a Kind.</span></h1>
-      <p>
-        Discover custom 3D printed ornaments designed to make
-        your Christmas tree more personal.
-      </p>
+      <p class="tag">🎄 THE ORNAMENT LAB COLLECTION</p>
+      <h1>Make Your Christmas <span>One of a Kind.</span></h1>
+      <p>Discover custom 3D printed ornaments designed to make your Christmas tree more personal.</p>
       <button class="primary" onclick="scrollToShop()">Shop Collection</button>
       <button class="secondary" onclick="scrollToGallery()">View Gallery</button>
     </div>
@@ -17,16 +33,16 @@
   </section>
 
   <section class="benefits">
-    <div>🎨 <strong>Custom Designs</strong><p>Choose your colors and names.</p></div>
+    <div>🎨 <strong>Custom Designs</strong><p>Choose your own colors and names.</p></div>
     <div>🖨️ <strong>3D Printed</strong><p>Unique ornament designs.</p></div>
     <div>🎁 <strong>Made for Christmas</strong><p>Personalize your holiday.</p></div>
   </section>
 
-  <section class="shop-section" id="shop">
+  <section id="shop" class="shop-section">
     <div class="section-heading">
       <p class="tag">FIND YOUR FAVORITE</p>
       <h2>Shop Our Collection</h2>
-      <p class="subtitle">Pick an ornament and customize it your way.</p>
+      <p class="subtitle">Choose an ornament and customize it your way.</p>
     </div>
     <div id="productGrid" class="product-grid"></div>
   </section>
@@ -53,51 +69,43 @@
     </div>
   </section>
 
-  <!-- PHOTO GALLERY -->
-  <section class="gallery-section" id="gallery">
+  <section id="gallery" class="gallery-section">
     <div class="section-heading">
       <p class="tag">A LOOK AT OUR DESIGNS</p>
       <h2>Our Photo Gallery</h2>
       <p class="subtitle">Explore our ornaments and Christmas creations.</p>
     </div>
-    <div id="photoGallery" class="photo-gallery">
-      <p class="empty-gallery">Your photo gallery is ready for pictures!</p>
-    </div>
+    <div id="photoGallery" class="photo-gallery"></div>
   </section>
 
-  <!-- PHOTO UPLOAD AREA -->
   <section class="upload-section">
     <p class="tag">WEBSITE PHOTO MANAGER</p>
     <h2>Manage Your Photos</h2>
-    <p class="subtitle">
-      Upload pictures of your actual ornaments and add photos to your gallery.
-    </p>
+    <p class="subtitle">Upload photos of your actual ornaments and Christmas creations.</p>
 
+    <h3>Product Photos</h3>
     <div class="upload-grid">
       <div class="upload-card">
-        <h3>🎩 Top Hat Photo</h3>
-        <input type="file" accept="image/*" onchange="uploadProductPhoto(1, this)">
+        <h4>🎩 Top Hat</h4>
+        <input type="file" accept="image/*" onchange="uploadProductPhoto(1,this)">
       </div>
-
       <div class="upload-card">
-        <h3>⚔️ Sword Photo</h3>
-        <input type="file" accept="image/*" onchange="uploadProductPhoto(2, this)">
+        <h4>⚔️ Sword</h4>
+        <input type="file" accept="image/*" onchange="uploadProductPhoto(2,this)">
       </div>
-
       <div class="upload-card">
-        <h3>🛹 Skateboard Photo</h3>
-        <input type="file" accept="image/*" onchange="uploadProductPhoto(3, this)">
+        <h4>🛹 Skateboard</h4>
+        <input type="file" accept="image/*" onchange="uploadProductPhoto(3,this)">
       </div>
-
       <div class="upload-card">
-        <h3>🎸 Guitar Photo</h3>
-        <input type="file" accept="image/*" onchange="uploadProductPhoto(4, this)">
+        <h4>🎸 Guitar</h4>
+        <input type="file" accept="image/*" onchange="uploadProductPhoto(4,this)">
       </div>
     </div>
 
     <div class="gallery-upload">
       <h3>📸 Upload Gallery Photos</h3>
-      <p>Select multiple pictures to add to your homepage gallery.</p>
+      <p>Select multiple photos to display in your homepage gallery.</p>
       <input type="file" accept="image/*" multiple onchange="uploadGalleryPhotos(this)">
     </div>
   </section>
@@ -108,5 +116,157 @@
     <p>See what people think of Ornament Lab.</p>
     <button class="primary" onclick="openReviews()">Read & Write Reviews</button>
   </section>
-
 </main>
+
+<!-- PRODUCT -->
+<main id="productPage" class="page hidden">
+  <button class="back" onclick="goHome()">← Back to Shop</button>
+  <section class="product-layout">
+    <div class="preview-container">
+      <div id="ornamentPreview" class="ornament-preview">
+        <img id="previewPhoto" class="preview-photo hidden" alt="Ornament preview">
+        <span id="previewEmoji">🎄</span>
+        <span id="previewName">Your Name</span>
+      </div>
+      <p class="subtitle">Live Preview</p>
+    </div>
+
+    <div class="product-options">
+      <h1 id="detailTitle"></h1>
+      <h2 id="detailPrice"></h2>
+      <p>Customize your ornament below.</p>
+
+      <label for="customName">Name or Text</label>
+      <input id="customName" maxlength="20" placeholder="Enter a name" oninput="updatePreview()">
+
+      <label>Choose Color</label>
+      <div id="colorSwatches" class="swatches"></div>
+
+      <label for="fontChoice">Lettering Style</label>
+      <select id="fontChoice" onchange="updatePreview()">
+        <option value="classic">Classic</option>
+        <option value="bold">Bold</option>
+        <option value="script">Script</option>
+        <option value="mono">Monospace</option>
+      </select>
+
+      <label for="quantity">Quantity</label>
+      <input id="quantity" type="number" value="1" min="1" max="20">
+
+      <button class="primary full" onclick="addDetailToCart()">Add to Cart</button>
+    </div>
+  </section>
+</main>
+
+<!-- CART -->
+<main id="cartPage" class="page hidden">
+  <button class="back" onclick="goHome()">← Continue Shopping</button>
+  <h1>Your Cart</h1>
+  <div id="cartItems"></div>
+  <div class="cart-bottom">
+    <h2 id="cartTotal"></h2>
+    <button class="primary" onclick="goCheckout()">Checkout</button>
+  </div>
+</main>
+
+<!-- CHECKOUT -->
+<main id="checkoutPage" class="page hidden">
+  <button class="back" onclick="openCart()">← Back to Cart</button>
+  <h1>Checkout</h1>
+
+  <div class="checkout-layout">
+    <form id="checkoutForm">
+      <h2>Contact Information</h2>
+      <label>Email</label>
+      <input type="email" id="email" required placeholder="Email address">
+
+      <h2>Shipping Address</h2>
+      <label>Full Name</label>
+      <input id="shippingName" required>
+      <label>Address</label>
+      <input id="address" required>
+      <label>City</label>
+      <input id="city" required>
+      <label>State</label>
+      <input id="state" required>
+      <label>ZIP Code</label>
+      <input id="zip" required>
+
+      <h2>Payment</h2>
+      <label>Demo Card Number</label>
+      <div class="card-bar">
+        <span>💳</span>
+        <input type="text" id="demoCard" placeholder="0000 0000 0000 0000" maxlength="19" autocomplete="off" inputmode="numeric">
+      </div>
+
+      <button type="submit" class="primary full">Place Order</button>
+      <p class="checkout-fineprint">🔒 This is a mock checkout. No real payment will be processed.</p>
+    </form>
+
+    <div class="checkout-summary">
+      <h2>Order Summary</h2>
+      <div id="checkoutItems"></div>
+      <h2 id="checkoutTotal"></h2>
+    </div>
+  </div>
+</main>
+
+<!-- REVIEWS -->
+<main id="reviewsPage" class="page hidden">
+  <button class="back" onclick="goHome()">← Back to Shop</button>
+
+  <section class="reviews-header">
+    <h1>Customer Reviews</h1>
+    <p>Share your experience with Ornament Lab.</p>
+  </section>
+
+  <section class="review-form-container">
+    <h2>Write a Review</h2>
+    <form id="reviewForm">
+      <label for="reviewName">Your Name</label>
+      <input id="reviewName" maxlength="50" required placeholder="Enter your name">
+
+      <label>Your Rating</label>
+      <div id="ratingStars" class="rating-input">
+        <button type="button" onclick="setRating(1)">☆</button>
+        <button type="button" onclick="setRating(2)">☆</button>
+        <button type="button" onclick="setRating(3)">☆</button>
+        <button type="button" onclick="setRating(4)">☆</button>
+        <button type="button" onclick="setRating(5)">☆</button>
+      </div>
+
+      <label for="reviewText">Your Review</label>
+      <textarea id="reviewText" required maxlength="1000" placeholder="What did you think?"></textarea>
+      <button type="submit" class="primary full">Submit Review</button>
+    </form>
+  </section>
+
+  <section class="reviews-list-section">
+    <h2>All Reviews</h2>
+    <div id="reviewsList"></div>
+  </section>
+</main>
+
+<!-- SUCCESS -->
+<main id="successPage" class="page hidden">
+  <div class="success-box">
+    <h1>🎄 Order Placed!</h1>
+    <p>Your demo order has been submitted.</p>
+    <p>Thank you for shopping at Ornament Lab!</p>
+    <button class="primary" onclick="goHome()">Return to Shop</button>
+  </div>
+</main>
+
+<footer>
+  <div>
+    <strong>🎄 ORNAMENT LAB</strong>
+    <p>Making Christmas more personal.</p>
+  </div>
+  <button onclick="openReviews()">Reviews</button>
+</footer>
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
